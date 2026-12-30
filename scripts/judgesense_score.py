@@ -88,6 +88,23 @@ def _pair_outcomes(recs: list[dict]) -> dict[str, int]:
     return counts
 
 
+def _prediction_lines(pred_path: Path):
+    """Yield (line_no, line) from a predictions file.
+
+    Older PowerShell ``>`` redirection saves UTF-16, so a decode traceback is
+    the first thing a Windows contributor can hit; it does not tell them how
+    to fix their file, so exit with a one-line message instead.
+    """
+    try:
+        with pred_path.open(encoding="utf-8") as fh:
+            yield from enumerate(fh, start=1)
+    except UnicodeDecodeError:
+        raise SystemExit(
+            f"{pred_path} is not valid UTF-8; "
+            "the file must be saved as UTF-8."
+        ) from None
+
+
 def score(pred_path: Path, only_task: Optional[str] = None,
           n_bootstrap: int = 2000) -> dict:
     bench = _load_benchmark()
@@ -99,7 +116,7 @@ def score(pred_path: Path, only_task: Optional[str] = None,
     duplicates = 0
     missing = 0
     seen = set()
-    for line_no, line in enumerate(pred_path.open(encoding="utf-8"), start=1):
+    for line_no, line in _prediction_lines(pred_path):
         line = line.strip()
         if not line:
             continue
