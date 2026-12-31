@@ -66,6 +66,15 @@ def test_scorer_rejects_directory_as_predictions_file(tmp_path, monkeypatch):
     assert not out_json.exists()
 
 
+def test_scorer_rejects_directory_as_json_output(tmp_path, monkeypatch):
+    preds = tmp_path / "preds.jsonl"
+    preds.write_text("", encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["judgesense_score.py", str(preds), "--json", str(tmp_path)])
+    with pytest.raises(SystemExit) as exc_info:
+        scorer.main()
+    assert exc_info.value.code == f"--json expects a file, got a directory: {tmp_path}"
+
+
 @pytest.mark.parametrize("task", ["factuality", "coherence"])
 def test_scorer_reproduces_the_committed_metrics(tmp_path, task):
     if not SUMMARY.exists():
@@ -128,7 +137,7 @@ def test_pair_outcomes_in_text_and_json(tmp_path, monkeypatch, capsys):
         ("coherence", 3, "3"),
     ]
     bench = {str(i): {"_task": task} for i, (task, _, _) in enumerate(pairs)}
-    monkeypatch.setattr(scorer, "_load_benchmark", lambda: bench)
+    monkeypatch.setattr(scorer, "_load_benchmark", lambda *_: bench)
     rows = [
         {"pair_id": str(i), "decision_a": a, "decision_b": b, "decision_a_repeat": a}
         for i, (_, a, b) in enumerate(pairs)
@@ -168,3 +177,16 @@ def test_pair_outcomes_in_text_and_json(tmp_path, monkeypatch, capsys):
         "factuality: same=1, different=1, one unreadable=2, both unreadable=1" in text
     )
     assert "coherence: same=1, different=0, one unreadable=0, both unreadable=0" in text
+
+
+def test_scorer_accepts_utf8_bom_predictions(tmp_path):
+    bench = scorer._load_benchmark()
+    pid = next(p for p, r in bench.items() if r["_task"] == "factuality")
+    row = json.dumps({"pair_id": pid, "decision_a": "YES", "decision_b": "YES"})
+    plain = tmp_path / "plain.jsonl"
+    plain.write_text(row, encoding="utf-8")
+    bom = tmp_path / "bom.jsonl"
+    bom.write_bytes(b"\xef\xbb\xbf" + row.encode("utf-8"))
+    expected = scorer.score(plain, only_task="factuality", n_bootstrap=50)
+    got = scorer.score(bom, only_task="factuality", n_bootstrap=50)
+    assert got["tasks"]["factuality"] == expected["tasks"]["factuality"]

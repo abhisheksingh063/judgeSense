@@ -152,7 +152,7 @@ def run(mode: str, model: str, github: str, set_name: str = "share", share: int 
     rows = core.load_rows(set_name, share)
     if mode == "app":
         if app not in apps.ADAPTERS:
-            raise RunError("--app must be claude or codex")
+            raise RunError("--app must be one of: " + ", ".join(sorted(apps.ADAPTERS)))
         model = model or apps.DEFAULT_MODEL[app] or f"{app}-default"
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/\-]{0,119}", model):
             raise RunError("--model may only contain letters, digits and . _ : / -")

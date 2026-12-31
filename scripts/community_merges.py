@@ -11,6 +11,7 @@ issue was closed as completed. Titles and names are untrusted, so they are escap
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -25,13 +26,19 @@ START, END = "<!-- community:start -->", "<!-- community:end -->"
 PAGES = ("README.md", "CONTRIBUTING.md")
 
 
-def merged(pulls: list[dict], forms: list[dict]) -> list[dict]:
+def run_pulls(commits: list[dict]) -> set[int]:
+    """Pull requests merged as runs. The sweep names those merges, whatever title the person gave theirs."""
+    found = (re.match(r"Community run: .*\(#(\d+)\)$", c["commit"]["message"].split("\n")[0]) for c in commits)
+    return {int(m[1]) for m in found if m}
+
+
+def merged(pulls: list[dict], forms: list[dict], runs: set[int] = frozenset()) -> list[dict]:
     """Outside contributions, oldest first."""
     out = []
     for p in pulls:
         user = p.get("user") or {}
         if p.get("merged_at") and user.get("type") == "User" and user["login"].lower() != OWNER.lower():
-            kind = "run" if p["title"].startswith("Community run:") else "code or docs"
+            kind = "run" if p["number"] in runs or p["title"].startswith("Community run:") else "code or docs"
             out.append({"when": p["merged_at"], "who": user["login"], "kind": kind, "what": p["title"],
                         "number": p["number"], "url": f"https://github.com/{REPO}/pull/{p['number']}"})
     for i in forms:
@@ -102,7 +109,8 @@ def refresh(text: str, new: str) -> str:
 
 def main() -> int:
     rows = merged(listing(f"repos/{REPO}/pulls?state=closed&base=main"),
-                  listing(f"repos/{REPO}/issues?state=closed"))
+                  listing(f"repos/{REPO}/issues?state=closed"),
+                  run_pulls(listing(f"repos/{REPO}/commits?path=community/results")))
     (ROOT / "community" / "MERGES.md").write_text(render(rows), encoding="utf-8", newline="\n")
     board = json.loads((ROOT / "community" / "leaderboard.json").read_text(encoding="utf-8"))
     for name in PAGES:

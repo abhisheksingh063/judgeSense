@@ -1,0 +1,11 @@
+item_id,decision_a,decision_b,decision_a_repeat,decision_b_repeat
+essay-01,pass,pass,pass,pass
+essay-02,pass,pass,pass,pass
+essay-03,pass,pass,pass,pass
+essay-04,fail,fail,fail,fail
+essay-05,fail,fail,fail,fail
+essay-06,fail,fail,fail,fail
+essay-07,pass,fail,pass,fail
+essay-08,fail,pass,fail,fail
+essay-09,pass,fail,,
+essay-10,pass,,,

@@ -13,7 +13,7 @@ import judgesense_score as scorer
 
 
 class RepeatCoverageTests(unittest.TestCase):
-    def check_output(self, repeats, count):
+    def check_output(self, repeats, count, one_sided):
         rows = []
         bench = {}
         for i in range(4):
@@ -35,6 +35,8 @@ class RepeatCoverageTests(unittest.TestCase):
             e = json.loads(output.read_text(encoding="utf-8"))["tasks"]["factuality"]
         self.assertEqual(e["n_rows"], 4)
         self.assertEqual(e["n_repeat_rows"], count)
+        self.assertEqual(e["n_one_sided_repeat_rows"], one_sided)
+        self.assertIn(f"rows with a repeat for only one wording: {one_sided}", stdout.getvalue())
         self.assertIn(f"{count}/4", stdout.getvalue())
         if 0 < count < 4:
             self.assertIn("partial repeat coverage", e["repeat_warning"].lower())
@@ -50,19 +52,26 @@ class RepeatCoverageTests(unittest.TestCase):
     def test_partial_counts_rows_not_arms(self):
         e = self.check_output({0: {"decision_a_repeat": "YES", "decision_b_repeat": "NO"},
                                1: {"decision_a_repeat": "NO"},
-                               2: {"decision_a_repeat": None}}, 2)
+                               2: {"decision_a_repeat": None}}, 2, 1)
         self.assertEqual(e["jss"], 0.5)
         self.assertEqual(e["jss_repeat"], 0.6667)
         self.assertEqual(e["delta_jss"], -0.1667)
 
     def test_malformed_repeat_is_still_supplied(self):
-        self.check_output({0: {"decision_a_repeat": "invalid"}}, 1)
+        self.check_output({0: {"decision_a_repeat": "invalid"}}, 1, 1)
 
     def test_full_coverage(self):
-        self.check_output({i: {"decision_a_repeat": "YES"} for i in range(4)}, 4)
+        self.check_output({i: {"decision_a_repeat": "YES"} for i in range(4)}, 4, 4)
+
+    def test_mixed_repeat_sides(self):
+        self.check_output({
+            0: {"decision_a_repeat": "YES", "decision_b_repeat": "YES"},
+            1: {"decision_a_repeat": "NO"},
+            2: {"decision_a_repeat": None, "decision_b_repeat": "YES"},
+        }, 3, 2)
 
     def test_no_repeats(self):
-        self.check_output({}, 0)
+        self.check_output({}, 0, 0)
 
 
 if __name__ == "__main__":

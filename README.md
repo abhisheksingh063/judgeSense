@@ -17,16 +17,33 @@ If your AI says it can't open links, open [this text](community/ask/s1w2.txt), p
 
 ### Contributors
 
-**9 people have joined so far.**
+**26 people have joined so far.**
 
 | | Person | University or company | Added |
 |---|---|---|---|
-| <img src="https://github.com/shubham17290.png?size=64" width="32" alt=""> | [shubham17290](https://github.com/shubham17290) |  | [code or docs #68](https://github.com/rohithreddybc/judgeSense/pull/68) |
-| <img src="https://github.com/Aaryandaksh007.png?size=64" width="32" alt=""> | [Aaryandaksh007](https://github.com/Aaryandaksh007) |  | [code or docs #65](https://github.com/rohithreddybc/judgeSense/pull/65) |
+| <img src="https://github.com/youssef061204.png?size=64" width="32" alt=""> | [youssef061204](https://github.com/youssef061204) |  | [code or docs #125](https://github.com/rohithreddybc/judgeSense/pull/125) |
+| <img src="https://github.com/surya57596.png?size=64" width="32" alt=""> | [surya57596](https://github.com/surya57596) |  | [code or docs #123](https://github.com/rohithreddybc/judgeSense/pull/123) |
+| <img src="https://github.com/AnirudhC745.png?size=64" width="32" alt=""> | [AnirudhC745](https://github.com/AnirudhC745) |  | [code or docs #116](https://github.com/rohithreddybc/judgeSense/pull/116), [code or docs #120](https://github.com/rohithreddybc/judgeSense/pull/120) |
+| <img src="https://github.com/santhil-cyber.png?size=64" width="32" alt=""> | [santhil-cyber](https://github.com/santhil-cyber) |  | [code or docs #106](https://github.com/rohithreddybc/judgeSense/pull/106), [code or docs #107](https://github.com/rohithreddybc/judgeSense/pull/107), [code or docs #109](https://github.com/rohithreddybc/judgeSense/pull/109), [code or docs #111](https://github.com/rohithreddybc/judgeSense/pull/111), [code or docs #110](https://github.com/rohithreddybc/judgeSense/pull/110) |
+| <img src="https://github.com/crick137.png?size=64" width="32" alt=""> | [crick137](https://github.com/crick137) |  | [code or docs #108](https://github.com/rohithreddybc/judgeSense/pull/108) |
+| <img src="https://github.com/crypto09killer.png?size=64" width="32" alt=""> | [crypto09killer](https://github.com/crypto09killer) |  | [code or docs #55](https://github.com/rohithreddybc/judgeSense/pull/55), [code or docs #63](https://github.com/rohithreddybc/judgeSense/pull/63) |
+| <img src="https://github.com/litil22.png?size=64" width="32" alt=""> | [litil22](https://github.com/litil22) |  | [code or docs #60](https://github.com/rohithreddybc/judgeSense/pull/60) |
+| <img src="https://github.com/Sinan2114.png?size=64" width="32" alt=""> | [Sinan2114](https://github.com/Sinan2114) |  | [code or docs #103](https://github.com/rohithreddybc/judgeSense/pull/103), [code or docs #104](https://github.com/rohithreddybc/judgeSense/pull/104), [code or docs #105](https://github.com/rohithreddybc/judgeSense/pull/105) |
+| <img src="https://github.com/todos125m.png?size=64" width="32" alt=""> | [todos125m](https://github.com/todos125m) |  | [code or docs #102](https://github.com/rohithreddybc/judgeSense/pull/102) |
+| <img src="https://github.com/devyansh7887.png?size=64" width="32" alt=""> | [devyansh7887](https://github.com/devyansh7887) |  | [code or docs #94](https://github.com/rohithreddybc/judgeSense/pull/94), [code or docs #98](https://github.com/rohithreddybc/judgeSense/pull/98), [run #100](https://github.com/rohithreddybc/judgeSense/pull/100), [code or docs #101](https://github.com/rohithreddybc/judgeSense/pull/101) |
+| <img src="https://github.com/Prjhage.png?size=64" width="32" alt=""> | [Prjhage](https://github.com/Prjhage) |  | [code or docs #71](https://github.com/rohithreddybc/judgeSense/pull/71), [code or docs #95](https://github.com/rohithreddybc/judgeSense/pull/95) |
+| <img src="https://github.com/ame-ml-ai.png?size=64" width="32" alt=""> | [ame-ml-ai](https://github.com/ame-ml-ai) |  | [code or docs #62](https://github.com/rohithreddybc/judgeSense/pull/62) |
+| <img src="https://github.com/dkren821.png?size=64" width="32" alt=""> | [dkren821](https://github.com/dkren821) |  | [code or docs #90](https://github.com/rohithreddybc/judgeSense/pull/90) |
+| <img src="https://github.com/Enrilefty.png?size=64" width="32" alt=""> | [Enrilefty](https://github.com/Enrilefty) |  | [code or docs #86](https://github.com/rohithreddybc/judgeSense/pull/86), [code or docs #91](https://github.com/rohithreddybc/judgeSense/pull/91), [run #92](https://github.com/rohithreddybc/judgeSense/pull/92) |
+| <img src="https://github.com/Aaryandaksh007.png?size=64" width="32" alt=""> | [Aaryandaksh007](https://github.com/Aaryandaksh007) |  | [code or docs #65](https://github.com/rohithreddybc/judgeSense/pull/65), [run #85](https://github.com/rohithreddybc/judgeSense/pull/85) |
+| <img src="https://github.com/Imraanabdalla.png?size=64" width="32" alt=""> | [Imraanabdalla](https://github.com/Imraanabdalla) |  | [code or docs #82](https://github.com/rohithreddybc/judgeSense/pull/82) |
+| <img src="https://github.com/Tushar7777op.png?size=64" width="32" alt=""> | [Tushar7777op](https://github.com/Tushar7777op) |  | [code or docs #80](https://github.com/rohithreddybc/judgeSense/pull/80) |
+| <img src="https://github.com/arry043.png?size=64" width="32" alt=""> | [arry043](https://github.com/arry043) |  | [code or docs #77](https://github.com/rohithreddybc/judgeSense/pull/77) |
+| <img src="https://github.com/shubham17290.png?size=64" width="32" alt=""> | [shubham17290](https://github.com/shubham17290) |  | [code or docs #68](https://github.com/rohithreddybc/judgeSense/pull/68), [code or docs #76](https://github.com/rohithreddybc/judgeSense/pull/76) |
+| <img src="https://github.com/tommie-04.png?size=64" width="32" alt=""> | [tommie-04](https://github.com/tommie-04) |  | [code or docs #73](https://github.com/rohithreddybc/judgeSense/pull/73) |
 | <img src="https://github.com/ModiVanshN.png?size=64" width="32" alt=""> | [ModiVanshN](https://github.com/ModiVanshN) |  | [code or docs #64](https://github.com/rohithreddybc/judgeSense/pull/64) |
 | <img src="https://github.com/Zenerplayz.png?size=64" width="32" alt=""> | [Zenerplayz](https://github.com/Zenerplayz) |  | [code or docs #61](https://github.com/rohithreddybc/judgeSense/pull/61) |
 | <img src="https://github.com/SuNeK9.png?size=64" width="32" alt=""> | [SuNeK9](https://github.com/SuNeK9) |  | [code or docs #58](https://github.com/rohithreddybc/judgeSense/pull/58) |
-| <img src="https://github.com/crypto09killer.png?size=64" width="32" alt=""> | [crypto09killer](https://github.com/crypto09killer) |  | [code or docs #55](https://github.com/rohithreddybc/judgeSense/pull/55) |
 | <img src="https://github.com/neilangelomartinez.png?size=64" width="32" alt=""> | [neilangelomartinez](https://github.com/neilangelomartinez) |  | [code or docs #46](https://github.com/rohithreddybc/judgeSense/pull/46), [run #47](https://github.com/rohithreddybc/judgeSense/issues/47) |
 | <img src="https://github.com/borasarii.png?size=64" width="32" alt=""> | [borasarii](https://github.com/borasarii) |  | [code or docs #16](https://github.com/rohithreddybc/judgeSense/pull/16) |
 | <img src="https://github.com/beartester34.png?size=64" width="32" alt=""> | [beartester34](https://github.com/beartester34) | firstlightdog.com | [run #15](https://github.com/rohithreddybc/judgeSense/pull/15) |
@@ -38,7 +55,10 @@ A model gets its score once 4 different shares are in. Every run counts, and rep
 
 | Model | Shares in | Still needed for a score | Run by |
 |---|---|---|---|
+| antigravity-default (antigravity) | 1 of 10 | 3 | Enrilefty |
 | haiku (claude) | 1 of 10 | 3 | rohithreddybc |
+| local/qwen2.5-coder-7b-instruct-q4&#95;k&#95;m (opencode) | 1 of 10 | 3 | devyansh7887 |
+| muse-spark-1.3 (manual) | 1 of 10 | 3 | Aaryandaksh007 |
 | qwen3:8b | 1 of 10 | 3 | beartester34 |
 | gpt-6.3-astra (Codex, one paste) | 0 of 10 | 15 one-paste answers | neilangelomartinez |
 
@@ -135,6 +155,18 @@ python scripts/regenerate_results.py
 
 The full pipeline, from building the dataset to scoring, is under
 [Running an evaluation](#running-an-evaluation).
+
+## Check your own judge prompt
+
+Have your own items and judge answers in a CSV (`item_id`, `decision_a`, `decision_b`, plus optional `decision_a_repeat`, `decision_b_repeat`)? Check how sensitive your prompt is to rewording without calling any API:
+
+```bash
+python scripts/check_my_judge.py examples/check_my_judge_sample.csv
+# For numeric scores, also count flips across a pass threshold (scores on the line pass):
+python scripts/check_my_judge.py scores.csv --pass-line 7 --json report.json
+```
+
+See [examples/README.md](examples/README.md) for the hand-worked numbers behind `examples/check_my_judge_sample.csv`. When you include repeat columns (`decision_a_repeat`, `decision_b_repeat`), run them with the **same model version and settings** as the first answers so the repeat baseline measures genuine decoding randomness rather than configuration drift.
 
 ## Dataset
 

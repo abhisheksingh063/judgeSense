@@ -210,6 +210,21 @@ def test_app_mode(tmp_path, monkeypatch):
     assert "copy" in validate.validate_dir(other, "bob", folder.parent)[0]
 
 
+@pytest.mark.parametrize("app", sorted(apps.ADAPTERS))
+def test_checker_accepts_every_adapter(app, tmp_path, monkeypatch):
+    def fake(model, prompt, workdir):
+        return {"text": answer_all(prompt, 0), "model_reported": None, "input_tokens": None,
+                "output_tokens": None, "ms": 1000}
+
+    monkeypatch.setitem(apps.ADAPTERS, app, fake)
+    folder = run.run("app", "", "Alice", share=2, app=app, root=tmp_path, progress=quiet)
+    assert validate.validate_dir(folder, "alice", folder.parent) == []
+    sub, _ = read(folder)
+    for bad in ("nope", ["claude"], {"claude": 1}, None):
+        errors = validate.check_submission({**sub, "app": bad}, folder.name, "alice", False)
+        assert any("app must be one of" in e for e in errors)
+
+
 def test_parse_tolerant_and_by_id():
     ids = ["item-01", "item-02", "item-03", "item-04"]
     got, missing = batch.parse('Sure!\n```json\n\n{\u201cid\u201d: \u201citem-02\u201d, \u201canswer\u201d: \u201cNO\u201d}\n'
@@ -316,6 +331,14 @@ def test_pooled_board_deterministic_and_escaped(tmp_path):
     assert suggest.done_models(tmp_path) == {"fake:1b"}
 
 
+@pytest.mark.parametrize("command", ["board", "prompts"])
+def test_rejects_missing_root(command, tmp_path, capsys):
+    root = tmp_path / "missing"
+    assert cli.main([command, "--root", str(root)]) == 1
+    assert f"Root folder does not exist: {root}" in capsys.readouterr().err
+    assert not root.exists()
+
+
 def test_empty_board_and_suggest(tmp_path):
     board.build(tmp_path)
     assert board.EMPTY in (tmp_path / "community" / "LEADERBOARD.md").read_text("utf-8")
@@ -405,6 +428,27 @@ def test_hostile(tmp_path, name):
     HOSTILE[name](folder)
     errors = validate.validate_dir(folder, "alice", folder.parent)
     assert errors and all(isinstance(e, str) for e in errors)
+
+
+def test_missing_folder_message(tmp_path):
+    missing = tmp_path / "some-typo"
+    assert validate.validate_dir(missing) == [f"folder does not exist: {missing}"]
+    regular = tmp_path / "regular-file"
+    regular.touch()
+    assert validate.validate_dir(regular) == ["not a folder (links are not allowed)"]
+
+
+def test_folder_links_are_still_refused(tmp_path):
+    target = tmp_path / "target"
+    target.mkdir()
+    link = tmp_path / "link"
+    try:
+        link.symlink_to(target, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("directory symlinks are unavailable")
+    assert validate.validate_dir(link) == ["not a folder (links are not allowed)"]
+    target.rmdir()
+    assert validate.validate_dir(link) == ["not a folder (links are not allowed)"]
 
 
 def test_wrong_author_copy_unparseable(tmp_path):

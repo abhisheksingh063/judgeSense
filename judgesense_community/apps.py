@@ -25,18 +25,21 @@ TIMEOUT = 600
 MAX_MISSING = 0.1  # more than 5 of 50 missing answers is too many
 MAX_REPLY_CHARS = 6000
 DROP_ENV = ("CLAUDECODE", "ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY")
-DEFAULT_MODEL = {"claude": "haiku", "codex": ""}
+DEFAULT_MODEL = {"claude": "haiku", "codex": "", "antigravity": "", "opencode": ""}
+ANTIGRAVITY_CLI = "agy"
 
 
 class AppError(RuntimeError):
     pass
 
 
-def _exec(args: list[str], prompt: str, cwd: str) -> tuple[str, int]:
+def _exec(args: list[str], prompt: str, cwd: str,
+          env: dict[str, str] | None = None) -> tuple[str, int]:
     exe = shutil.which(args[0])
     if not exe:
         raise AppError(f"the `{args[0]}` command was not found on this computer")
-    env = {k: v for k, v in os.environ.items() if k not in DROP_ENV}
+    source = os.environ if env is None else env
+    env = {k: v for k, v in source.items() if k not in DROP_ENV}
     start = time.perf_counter()
     try:
         p = subprocess.run([exe, *args[1:]], input=prompt, capture_output=True, text=True, encoding="utf-8",
@@ -85,7 +88,71 @@ def codex(model: str, prompt: str, workdir: str) -> dict:
         return _result(outfile.read_text(encoding="utf-8", errors="replace"), ms)
 
 
-ADAPTERS = {"claude": claude, "codex": codex}
+def antigravity(model: str, prompt: str, workdir: str) -> dict:
+    # Stream one user message per process. A share prompt can exceed Windows argv limits.
+    settings = {"toolPermission": "strict", "allowNonWorkspaceAccess": False, "useG1Credits": False,
+                "permissions": {"deny": [f"{action}(*)" for action in
+                                         ("read_file", "write_file", "command", "mcp", "read_url",
+                                          "execute_url", "download_url")]}}
+    args = [ANTIGRAVITY_CLI, "--no-server", "--mode", "plan", "--disable-slash-commands",
+            "--settings", json.dumps(settings), "--input-format", "stream-json", "--output-format",
+            "stream-json", *(["--model", model] if model else [])]
+    message = {"event": "user", "message": {"content": prompt}}
+    out, ms = _exec(args, json.dumps(message) + "\n", workdir)
+    try:
+        event = json.loads(out.rstrip().splitlines()[-1])
+        if event["event"] != "result":
+            raise ValueError
+        result = event["result"]
+        if result["status"] != "SUCCESS":
+            raise AppError(f"agy reported {result['status']}")
+        reply = result["response"]
+        if not isinstance(reply, str) or not reply.strip():
+            raise ValueError
+        usage = result.get("usage") or {}
+        return _result(reply, ms, tokens_in=usage.get("input_tokens"), tokens_out=usage.get("output_tokens"))
+    except (ValueError, IndexError, KeyError, TypeError, AttributeError):
+        raise AppError("agy did not return the expected result") from None
+
+
+def opencode(model: str, prompt: str, workdir: str) -> dict:
+    # A fresh headless session per batch. An explicit title avoids a separate model call.
+    args = ["opencode", "run", "--pure", "--title", "JudgeSense", "--format", "json",
+            "--agent", "judgesense", *(["--model", model] if model else [])]
+    agent = {"mode": "primary", "prompt": core.SYSTEM_PROMPT, "permission": "deny"}
+    config = {"permission": "deny", "agent": {"judgesense": agent}, "share": "disabled"}
+    env = {k: v for k, v in os.environ.items() if not k.upper().endswith("_API_KEY")}
+    env.update({"OPENCODE_CONFIG_CONTENT": json.dumps(config), "OPENCODE_PERMISSION": '{"*":"deny"}',
+                "OPENCODE_DISABLE_PROJECT_CONFIG": "1", "OPENCODE_DISABLE_CLAUDE_CODE": "1",
+                "OPENCODE_DISABLE_EXTERNAL_SKILLS": "1"})
+    out, ms = _exec(args, prompt, workdir, env)
+    # A failed run can exit successfully and leave partial text in the event stream.
+    parts, usage = [], None
+    try:
+        for line in out.split("\n"):
+            if not line.strip():
+                continue
+            if usage is not None:
+                raise ValueError
+            event = json.loads(line)
+            kind = event["type"]
+            if kind in ("error", "tool_use"):
+                raise AppError(f"opencode reported {kind}")
+            if kind == "text":
+                parts.append(event["part"]["text"])
+            if kind == "step_finish":
+                if event["part"]["reason"] != "stop":
+                    raise AppError("opencode did not finish normally")
+                usage = event["part"].get("tokens") or {}
+        reply = "".join(parts)
+        if not reply.strip() or usage is None:
+            raise ValueError
+        return _result(reply, ms, tokens_in=usage.get("input"), tokens_out=usage.get("output"))
+    except (ValueError, KeyError, TypeError, AttributeError):
+        raise AppError("opencode did not return the expected result") from None
+
+
+ADAPTERS = {"claude": claude, "codex": codex, "antigravity": antigravity, "opencode": opencode}
 
 
 def safe(text, limit: int) -> str:

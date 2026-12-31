@@ -32,7 +32,7 @@ def test_utf16_predictions_exit_with_one_line_utf8_message(tmp_path, monkeypatch
             "_task": "factuality",
         }
     }
-    monkeypatch.setattr(scorer, "_load_benchmark", lambda: bench)
+    monkeypatch.setattr(scorer, "_load_benchmark", lambda *_: bench)
 
     preds = tmp_path / "preds.jsonl"
     out_json = tmp_path / "out.json"

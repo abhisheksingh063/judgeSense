@@ -48,5 +48,140 @@
     "github": "shubham17290",
     "what": "Scorer counts rows with no pair_id separately",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/68"
+  },
+  {
+    "github": "Prjhage",
+    "what": "Board refuses a folder that doesn't exist",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/71"
+  },
+  {
+    "github": "tommie-04",
+    "what": "Scorer refuses a bootstrap count below 1",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/73"
+  },
+  {
+    "github": "shubham17290",
+    "what": "Scorer prints a Markdown table",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/76"
+  },
+  {
+    "github": "arry043",
+    "what": "Scorer accepts files saved with a UTF-8 byte order mark",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/77"
+  },
+  {
+    "github": "Tushar7777op",
+    "what": "Scorer refuses a folder given to --json",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/80"
+  },
+  {
+    "github": "Imraanabdalla",
+    "what": "Scorer reports rows missing decision_a or decision_b",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/82"
+  },
+  {
+    "github": "Enrilefty",
+    "what": "Scorer reports rows with a repeat for only one wording",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/86"
+  },
+  {
+    "github": "Enrilefty",
+    "what": "Antigravity CLI adapter",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/91"
+  },
+  {
+    "github": "dkren821",
+    "what": "prompts refuses a folder that doesn't exist",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/90"
+  },
+  {
+    "github": "devyansh7887",
+    "what": "Scorer accepts pair_ids with spaces around them",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/94"
+  },
+  {
+    "github": "ame-ml-ai",
+    "what": "Scorer output readable when saved to a file on Windows",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/62"
+  },
+  {
+    "github": "Prjhage",
+    "what": "Scorer reads 4.0 as the score 4",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/95"
+  },
+  {
+    "github": "devyansh7887",
+    "what": "OpenCode adapter",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/98"
+  },
+  {
+    "github": "devyansh7887",
+    "what": "Check for near-identical v2 relevance passages",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/101"
+  },
+  {
+    "github": "Sinan2114",
+    "what": "Scorer shows lines of unknown pair ids",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/103"
+  },
+  {
+    "github": "todos125m",
+    "what": "Dataset hashes in the scorer's JSON report",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/102"
+  },
+  {
+    "github": "Sinan2114",
+    "what": "Scorer accepts CSV files",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/104"
+  },
+  {
+    "github": "Sinan2114",
+    "what": "Turkish phone page",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/105"
+  },
+  {
+    "github": "litil22",
+    "what": "Clear message when a run folder doesn't exist",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/60"
+  },
+  {
+    "github": "crypto09killer",
+    "what": "Script that turns an Inspect log into a community run",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/63"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "Scorer won't overwrite the predictions file",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/106"
+  },
+  {
+    "github": "crick137",
+    "what": "Scorer says how to install numpy when it's missing",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/108"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "Scorer creates missing folders for the JSON report",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/107"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "suggest can skip models that are too big",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/109"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "Community tool prints its version",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/111"
+  },
+  {
+    "github": "santhil-cyber",
+    "what": "suggest prints the model list as JSON",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/110"
+  },
+  {
+    "github": "AnirudhC745",
+    "what": "Scorer stops on a CSV row with too many columns",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/116"
   }
 ]

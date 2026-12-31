@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from . import core
-from .apps import make_id
+from .apps import ADAPTERS, make_id
 
 MAX_SUBMISSION = 20 * 1024
 MAX_REPLIES = 8 * 1024 * 1024
@@ -183,8 +183,8 @@ def check_submission(sub: dict, folder_name: str, author: str | None, allow_smok
     else:
         if any(sub[k] is not None for k in ("temperature", "seed", "max_tokens")) or sub["thinking"] != "app-default":
             errors.append('app runs need null temperature, seed and max_tokens and thinking "app-default"')
-        if mode == "app" and sub["app"] not in ("claude", "codex"):
-            errors.append("app must be claude or codex")
+        if mode == "app" and sub["app"] not in tuple(ADAPTERS):  # a tuple, because app can be any JSON value
+            errors.append(f"app must be one of: {', '.join(sorted(ADAPTERS))}")
         if mode == "manual" and not str(sub["app"]).strip():
             errors.append("app must name the assistant you used")
         calls = sub["calls"]
@@ -289,7 +289,11 @@ def validate_dir(path, author: str | None = None, existing_root=None, allow_smok
     """Return a list of problems; an empty list means the folder is acceptable."""
     try:
         path = Path(path)
-        if _is_link(path) or not path.is_dir():
+        if _is_link(path):
+            return ["not a folder (links are not allowed)"]
+        if not path.exists():
+            return [f"folder does not exist: {path}"]
+        if not path.is_dir():
             return ["not a folder (links are not allowed)"]
         path = path.resolve()
         names = []

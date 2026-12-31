@@ -29,6 +29,13 @@ def test_run_without_its_label_counts_and_other_issues_do_not():
     assert [r["number"] for r in rows] == [7]
 
 
+def test_run_with_its_own_title_counts_as_a_run():
+    commits = [{"commit": {"message": s}} for s in ("Community run: m--amy--s2 (#1)\n\nmore", "Fix a folder (#2)")]
+    assert m.run_pulls(commits) == {1}
+    rows = m.merged([pull(1, "amy", "Add my run"), pull(2, "bob", "fix")], [], m.run_pulls(commits))
+    assert [r["kind"] for r in rows] == ["run", "code or docs"]
+
+
 def test_empty_page_renders():
     assert "| 0 | 0 | 0 | 0 |" in m.render([])
 

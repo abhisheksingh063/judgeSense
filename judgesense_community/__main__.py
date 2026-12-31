@@ -3,17 +3,19 @@
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from . import apps, board, core, onepaste, run, submit, suggest, validate
+from . import __version__, apps, board, core, onepaste, run, submit, suggest, validate
 
 
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m judgesense_community",
                                 description="Run a judge on JudgeSense and share the result. No API keys.")
+    p.add_argument("--version", action="version", version=__version__)
     sp = p.add_subparsers(dest="command", required=True)
     for name, text in (("go", "guided: pick an engine, run a share, check it, submit it"),
                        ("run", "the same as go, without submitting")):
@@ -39,7 +41,9 @@ def parser() -> argparse.ArgumentParser:
                        help="how you came to the project (public)")
         r.add_argument("--yes", action="store_true", help="do not ask for confirmation")
         r.add_argument("--no-submit", action="store_true")
-    sp.add_parser("suggest", help="list models nobody has run yet, smallest first")
+    suggestions = sp.add_parser("suggest", help="list models nobody has run yet, smallest first")
+    suggestions.add_argument("--json", action="store_true", help="print suggestions as JSON")
+    suggestions.add_argument("--max-gb", type=float, help="maximum model size in GB, inclusive")
     q = sp.add_parser("prompts", help="write the paste-ready prompts of all 10 shares")
     q.add_argument("--root", default=str(core.REPO_ROOT), help="default: this repository")
     v = sp.add_parser("validate", help="check a run folder")
@@ -66,7 +70,7 @@ def _gh_login() -> str:
 def _menu(a, ask) -> None:
     """Fill in the engine from a numbered menu of what this computer has."""
     options = [(f"{name} app, your own login: about 4 messages", "app", name)
-               for name in apps.ADAPTERS if shutil.which(name)]
+               for name in apps.ADAPTERS if shutil.which(apps.ANTIGRAVITY_CLI if name == "antigravity" else name)]
     options += [(f"local model {m}: about 200 short local calls, free", "local_model", m)
                 for m in run.ollama_models(a.base_url or run.OLLAMA_URL)]
     options.append(("any chat (ChatGPT, Gemini, ...): copy and paste 4 messages", "manual", "manual"))
@@ -144,10 +148,20 @@ def main(argv=None) -> int:
             stream.reconfigure(encoding="utf-8", errors="replace")
     a = parser().parse_args(argv)
     try:
+        if a.command in ("board", "prompts") and not Path(a.root).exists():
+            raise ValueError(f"Root folder does not exist: {a.root}")
         if a.command in ("go", "run"):
             return go(a, a.command == "go")
         if a.command == "suggest":
             models = suggest.suggest()
+            if a.max_gb is not None:
+                models = [m for m in models if m["size_gb"] <= a.max_gb]
+            if a.json:
+                print(json.dumps(models))
+                return 0
+            if a.max_gb is not None and not models:
+                print(f"No suggestions of {a.max_gb:g} GB or less.")
+                return 0
             for m in models:
                 print(f"{m['model']}  {m['size_gb']} GB  {m.get('fits', '')}")
             if not models:

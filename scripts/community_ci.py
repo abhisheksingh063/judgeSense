@@ -158,8 +158,9 @@ def evaluate(pr: dict) -> dict:
     base = {"number": number, "sha": sha, "author": author, "id": None}
     if not is_results_pr(files):
         hits = [] if author == OWNER else protected_hits(files)
-        return {**base, "kind": "protected" if hits else "code", "errors": hits,
-                "unticked": "- [ ]" in (pr.get("body") or "")}
+        body = pr.get("body") or ""
+        return {**base, "kind": "protected" if hits else "code", "errors": hits, "unticked": "- [ ]" in body,
+                "no_boxes": author != OWNER and "- [ ]" not in body and "right to submit" not in body}
     sub_id, errors = check_shape(files)
     base["id"] = sub_id
     errors = errors or tree_errors(sha, files)
@@ -225,6 +226,9 @@ def clean(text: str) -> str:
 def message(res: dict) -> str:
     ticks = (" Before we can merge it, please tick the two boxes at the bottom of the description yourself "
              "if you agree with them." if res.get("unticked") else "")
+    if res.get("no_boxes"):
+        ticks = (" Before we can merge it, please reply \"Yes to both\" if you agree that you have the right to submit "
+                 "this under the MIT License, and that your GitHub name is shown publicly as a contributor.")
     if res["kind"] == "protected" and set(res["errors"]) <= CHECKED_BY_HAND:
         return ("Thanks for the contribution. It changes a file that decides which runs are accepted, so the "
                 "maintainer checks it by hand first. You don't need to change anything for that." + ticks)

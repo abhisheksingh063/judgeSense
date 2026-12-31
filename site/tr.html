@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kullandığınız yapay zekâyla JudgeSense’e katkıda bulunun</title>
+<meta name="description" content="Kullandığınız yapay zekâya dokunun. 50 kısa soruyu yanıtlayıp size bir bağlantı verecek. Adınız proje sayfasında yer alacak.">
+<meta property="og:title" content="Kullandığınız yapay zekâyla JudgeSense’e katkıda bulunun">
+<meta property="og:description" content="Kullandığınız yapay zekâya dokunun. 50 kısa soruyu yanıtlayıp size bir bağlantı verecek. Adınız proje sayfasında yer alacak.">
+<meta property="og:type" content="website">
+<style>
+:root { color-scheme: light dark; --ink: #1c1c1a; --soft: #5b5b56; --bg: #fbfaf7; --line: #d9d6cd; --go: #1f5f4a; --on: #fff }
+@media (prefers-color-scheme: dark) { :root { --ink: #eceae4; --soft: #a9a79f; --bg: #171816; --line: #3a3b37; --go: #7fcbb0; --on: #10201a } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.5 system-ui, sans-serif }
+main { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 3rem }
+h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 .75rem; text-wrap: balance }
+h2 { font-size: 1.125rem; margin: 2rem 0 .5rem }
+p { margin: 0 0 1rem }
+a { color: var(--go) }
+.apps { display: grid; gap: .625rem; margin: 1.5rem 0 1rem }
+.apps a, button { display: block; width: 100%; padding: .9rem 1rem; border-radius: .5rem; border: 1px solid var(--go); font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer }
+.apps a { background: var(--go); color: var(--on) }
+button { background: transparent; color: var(--go) }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px }
+#line { display: block; padding: .75rem; border: 1px solid var(--line); border-radius: .5rem; font: .9rem/1.45 ui-monospace, monospace; overflow-wrap: anywhere; user-select: all }
+#said { min-height: 1.5rem; color: var(--soft) }
+ol { padding-left: 1.25rem; margin: 0 }
+li { margin-bottom: .4rem }
+</style>
+</head>
+<body>
+<main>
+<a href="index.html" lang="en" hreflang="en">English</a>
+<h1>Yapay zekânızla bir test yapın</h1>
+<p>JudgeSense, aynı soruyu farklı kelimelerle sorduğunuzda yapay zekânın verdiği puanın değişip değişmediğini ölçer. Kullandığınız yapay zekâya dokunun. Testi tamamlayıp size bir bağlantı verecek.</p>
+
+<div class="apps">
+<a data-fill href="https://chatgpt.com/">ChatGPT</a>
+<a data-fill href="https://claude.ai/new">Claude</a>
+<a href="https://gemini.google.com/app">Gemini</a>
+<a data-fill href="https://grok.com/">Grok</a>
+<button type="button" id="copy">Başka bir uygulama için metni kopyala</button>
+</div>
+<p id="said" role="status">Dokunduğunuzda aşağıdaki metin de kopyalanır. Mesaj kutusu boşsa metni oraya yapıştırıp gönderin.</p>
+<code id="line">Add one JudgeSense run for me. Follow this page: https://github.com/rohithreddybc/judgeSense/blob/main/START.md</code>
+
+<h2>Sonraki adımlar</h2>
+<ol>
+<li>Yapay zekânın 50 kısa soruyu değerlendirip yanıt vermesini bekleyin.</li>
+<li>Size verdiği bağlantıyı açın.</li>
+<li>Kutuyu işaretleyip Create düğmesine dokunun. Bunun için ücretsiz bir <a href="https://github.com/signup">GitHub hesabınız</a> olmalı.</li>
+</ol>
+<p style="margin-top:1rem">Adınız <a href="https://github.com/rohithreddybc/judgeSense#contributors">proje sayfasında</a> yer alacak.</p>
+
+<h2>Bir sorun çıkarsa</h2>
+<p>Bağlantı açıldığında form dolu gelmezse yapay zekânın verdiği adresi kopyalayıp telefonunuzun tarayıcısına yapıştırın. Yapay zekâ bağlantıları açamıyorsa ona <a href="https://raw.githubusercontent.com/rohithreddybc/judgeSense/main/community/ask/s1w1.txt">bu metni</a> gönderin. Sorun devam mı ediyor? <a href="https://github.com/rohithreddybc/judgeSense/issues/new?template=ai-problem.yml">Hangi yapay zekâyı kullandığınızı bize bildirin</a>.</p>
+</main>
+<script>
+const line = document.getElementById("line").textContent, said = document.getElementById("said");
+function copy() {
+  const box = document.createElement("textarea");
+  box.value = line; box.setAttribute("readonly", ""); box.style.cssText = "position:fixed;opacity:0";
+  document.body.append(box); box.select(); box.setSelectionRange(0, line.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  box.remove();
+  if (!ok && navigator.clipboard) navigator.clipboard.writeText(line).catch(() => {});
+  return ok || !!navigator.clipboard;
+}
+for (const a of document.querySelectorAll(".apps a")) {
+  if ("fill" in a.dataset) a.href += "?q=" + encodeURIComponent(line);
+  a.addEventListener("click", copy);
+}
+document.getElementById("copy").addEventListener("click", () => {
+  said.textContent = copy() ? "Kopyalandı. Uygulamanızı açıp metni yapıştırın ve gönderin." : "Kopyalamak için aşağıdaki metne basılı tutun.";
+});
+</script>
+</body>
+</html>
