@@ -4,7 +4,7 @@ Everything merged from people other than the maintainer. This page updates itsel
 
 | Merged | People | Runs | Code or docs |
 |---|---|---|---|
-| 50 | 31 | 5 | 45 |
+| 51 | 31 | 5 | 46 |
 
 | # | Date (UTC) | Person | Kind | What | Link |
 |---|---|---|---|---|---|
@@ -58,5 +58,6 @@ Everything merged from people other than the maintainer. This page updates itsel
 | 48 | 2026-12-31 | [santhil-cyber](https://github.com/santhil-cyber) | code or docs | Reject duplicate judge CSV headers | [#137](https://github.com/rohithreddybc/judgeSense/pull/137) |
 | 49 | 2027-01-01 | [xuks124](https://github.com/xuks124) | code or docs | docs: add troubleshooting page | [#140](https://github.com/rohithreddybc/judgeSense/pull/140) |
 | 50 | 2027-01-01 | [xuks124](https://github.com/xuks124) | code or docs | docs(i18n): add Simplified Chinese translation of CONTRIBUTE&#95;WITH&#95;AI.md | [#141](https://github.com/rohithreddybc/judgeSense/pull/141) |
+| 51 | 2027-01-01 | [Alberto7131](https://github.com/Alberto7131) | code or docs | feat: convert Inspect logs to check&#95;my&#95;judge CSV | [#138](https://github.com/rohithreddybc/judgeSense/pull/138) |
 
 Want to be next? [Add a run](../CONTRIBUTE_WITH_AI.md) or pick a [starter issue](https://github.com/rohithreddybc/judgeSense/labels/good%20first%20issue).

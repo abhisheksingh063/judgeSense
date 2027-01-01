@@ -233,5 +233,10 @@
     "github": "xuks124",
     "what": "Contributor guide in Simplified Chinese",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/141"
+  },
+  {
+    "github": "Alberto7131",
+    "what": "Script that turns Inspect logs into a judge check CSV",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/138"
   }
 ]
