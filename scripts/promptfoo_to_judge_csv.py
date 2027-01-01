@@ -164,6 +164,35 @@ def _item_id(description: str, vars_: dict, key: str) -> str:
     return f"case-{digest}"
 
 
+def _call_failure(row: dict, mode: str) -> Optional[str]:
+    """Why this row is a failed call, not a verdict, or None.
+
+    A provider error is saved with ``success`` false and ``failureReason`` 2;
+    counting it as a "fail" verdict would blame the judge for an outage. A
+    broken grader likewise records ``pass`` false with
+    ``metadata.graderError`` on the grading result or a component.
+    """
+    if row.get("failureReason") == 2 or row.get("error"):
+        return "the provider call failed"
+    if mode == "pass":
+        grading = row.get("gradingResult")
+
+        def grader_broke(result: object) -> bool:
+            if not isinstance(result, dict):
+                return False
+            metadata = result.get("metadata")
+            if isinstance(metadata, dict) and metadata.get("graderError"):
+                return True
+            return any(
+                grader_broke(component)
+                for component in result.get("componentResults") or []
+            )
+
+        if grader_broke(grading):
+            return "the grader failed"
+    return None
+
+
 def _verdict(row: dict, mode: str) -> Optional[str]:
     if mode == "pass":
         grading = row.get("gradingResult")
@@ -175,8 +204,12 @@ def _verdict(row: dict, mode: str) -> Optional[str]:
         return None
     response = row.get("response")
     output = response.get("output") if isinstance(response, dict) else None
-    if output is None or (isinstance(output, str) and not output.strip()):
+    if output is None:
         return None
+    if isinstance(output, str) and not output.strip():
+        # The judge answered with nothing: keep the row, cell blank, so the
+        # check counts it as changed instead of looking steadier than it was.
+        return ""
     if isinstance(output, bool):
         return "true" if output else "false"
     if isinstance(output, (dict, list)):
@@ -201,6 +234,10 @@ def _index(
             default=str,
         )
         item_id = _item_id(description, vars_, key)
+        failure = _call_failure(row, mode)
+        if failure is not None:
+            problems.append(f"{label}: {item_id!r} left out, {failure}")
+            continue
         verdict = _verdict(row, mode)
         if verdict is None:
             problems.append(
