@@ -180,6 +180,18 @@ python scripts/check_my_judge.py examples/check_my_judge_sample.csv
 python scripts/check_my_judge.py scores.csv --pass-line 7 --json report.json
 ```
 
+Already ran your judge with [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)? Convert two Inspect logs (one per prompt wording) straight to the CSV above without calling the model again:
+
+```bash
+python scripts/inspect_to_check_csv.py wording_a.eval wording_b.eval -o judge.csv
+# With separate repeat logs (or pass 2-epoch logs directly):
+python scripts/inspect_to_check_csv.py wording_a.eval wording_b.eval \
+    --repeat-a wording_a_rep.eval --repeat-b wording_b_rep.eval -o judge.csv
+python scripts/check_my_judge.py judge.csv
+```
+
+Use the score (default) when the judge is the scorer (like `model_graded_qa`), and pass `--use-answer` when the judge is the model being tested.
+
 See [examples/README.md](examples/README.md) for the hand-worked numbers behind `examples/check_my_judge_sample.csv`. When you include repeat columns (`decision_a_repeat`, `decision_b_repeat`), run them with the **same model version and settings** as the first answers so the repeat baseline measures genuine decoding randomness rather than configuration drift.
 
 ## Dataset
