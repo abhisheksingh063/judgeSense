@@ -181,6 +181,15 @@ python scripts/check_my_judge.py scores.csv --pass-line 7 --json report.json
 
 See [examples/README.md](examples/README.md) for the hand-worked numbers behind `examples/check_my_judge_sample.csv`. When you include repeat columns (`decision_a_repeat`, `decision_b_repeat`), run them with the **same model version and settings** as the first answers so the repeat baseline measures genuine decoding randomness rather than configuration drift.
 
+Already judged the same items under both wordings with [promptfoo](https://github.com/promptfoo/promptfoo)? Convert its two results files (one per wording, plus optional repeat runs) into that CSV instead of asking the judge again:
+
+```bash
+python scripts/promptfoo_to_judge_csv.py wording-a.json wording-b.json -o judge.csv
+python scripts/check_my_judge.py judge.csv
+```
+
+`--verdict pass` (the default) uses the grading pass/fail, for when the judge is the grader; `--verdict output` uses the raw response, for when the judge prompt itself is under test. Cases are matched by test case, anything unmatched is listed rather than dropped, and a file holding several prompts or providers stops and asks which to use. Small example exports are in `examples/promptfoo_wording_a.json` and `examples/promptfoo_wording_b.json`.
+
 ## Dataset
 
 - **HuggingFace**: [Rohithreddybc/judgesense-benchmark](https://huggingface.co/datasets/Rohithreddybc/judgesense-benchmark) (v2.1)
