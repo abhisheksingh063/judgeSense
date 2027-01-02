@@ -188,7 +188,7 @@ python scripts/promptfoo_to_judge_csv.py wording-a.json wording-b.json -o judge.
 python scripts/check_my_judge.py judge.csv
 ```
 
-`--verdict pass` (the default) uses the grading pass/fail, for when the judge is the grader; `--verdict output` uses the raw response, for when the judge prompt itself is under test. Cases are matched by test case, anything unmatched is listed rather than dropped, and a file holding several prompts or providers stops and asks which to use. Small example exports are in `examples/promptfoo_wording_a.json` and `examples/promptfoo_wording_b.json`.
+`--verdict pass` (the default) uses the grading pass/fail, for when the judge is the grader; `--verdict output` uses the raw response, for when the judge prompt itself is under test. Cases are matched by test case, anything unmatched is listed rather than dropped, and a file holding several prompts or providers stops and asks which to use. Small example exports are in `examples/promptfoo_wording_a.json` and `examples/promptfoo_wording_b.json`. With `--verdict pass`, both files need to grade the same answers: if promptfoo writes new answers on each run, a verdict can change because of the answer and not the wording.
 
 ## Dataset
 
