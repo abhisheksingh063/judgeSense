@@ -73,6 +73,18 @@ def test_cli_report_leads_with_delta_and_reports_partial_repeats(capsys, tmp_pat
     assert saved["repeats"]["delta_jss"] == pytest.approx(-0.1875)
 
 
+@pytest.mark.parametrize("terminal", [True, False])
+def test_used_it_link_is_last_and_only_shown_to_people(capsys, monkeypatch, tmp_path, terminal):
+    monkeypatch.setattr(cmj.sys.stdout, "isatty", lambda: terminal, raising=False)
+    out_json = tmp_path / "out.json"
+    assert cmj.main([str(SAMPLE_CSV), "--bootstrap", "10", "--json", str(out_json)]) == 0
+
+    stdout = capsys.readouterr().out
+    assert (stdout.splitlines()[-1] == cmj.USED_IT_URL) is terminal
+    assert ("used-it.yml" in stdout) is terminal
+    assert "used-it.yml" not in out_json.read_text(encoding="utf-8")
+
+
 def test_without_repeats_and_thirty_items_suppresses_small_sample_warning(capsys, tmp_path):
     csv_path = tmp_path / "no_repeats.csv"
     rows = ["item_id,decision_a,decision_b"]

@@ -194,6 +194,8 @@ Use the score (default) when the judge is the scorer (like `model_graded_qa`), a
 
 See [examples/README.md](examples/README.md) for the hand-worked numbers behind `examples/check_my_judge_sample.csv`. When you include repeat columns (`decision_a_repeat`, `decision_b_repeat`), run them with the **same model version and settings** as the first answers so the repeat baseline measures genuine decoding randomness rather than configuration drift.
 
+Used the check on your own judge? [Tell us what you found](https://github.com/rohithreddybc/judgeSense/issues/new?template=used-it.yml), including if you changed nothing or decided against JudgeSense.
+
 ## Dataset
 
 - **HuggingFace**: [Rohithreddybc/judgesense-benchmark](https://huggingface.co/datasets/Rohithreddybc/judgesense-benchmark) (v2.1)

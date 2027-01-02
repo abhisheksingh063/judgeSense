@@ -46,6 +46,7 @@ except ModuleNotFoundError as exc:
     ) from None
 
 MIN_TRUSTED_ITEMS = 30
+USED_IT_URL = "https://github.com/rohithreddybc/judgeSense/issues/new?template=used-it.yml"
 MAX_CHANGED_DISPLAY = 10
 
 
@@ -505,6 +506,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(f"\nWrote {args.json}")
+    if sys.stdout.isatty():  # people only: piped output stays as it was
+        print(f"\nUsed this on your own judge? Tell us what you found, even if you changed nothing:\n{USED_IT_URL}")
     return 0
 
 
