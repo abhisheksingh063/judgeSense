@@ -2,7 +2,7 @@
 
 These are exploratory community runs. They are separate from the paper and its results.
 
-So far: 6 people, 6 runs, 0 universities and 1 company. Add yours: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
+So far: 7 people, 7 runs, 0 universities and 1 company. Add yours: [CONTRIBUTE_WITH_AI.md](../CONTRIBUTE_WITH_AI.md).
 
 ## Who ran what
 
@@ -14,11 +14,13 @@ People type in their own university and company. Every run is a personal contrib
 | [beartester34](https://github.com/beartester34) |  | firstlightdog.com | qwen3:8b | 1 | [files](results/qwen3-8b--beartester34--s1/) |
 | [devyansh7887](https://github.com/devyansh7887) | not given |  | local/qwen2.5-coder-7b-instruct-q4&#95;k&#95;m (opencode) | 6 | [files](results/local-qwen2.5-coder-7b-instruct-q4_k_m--devyansh7887--s6/) |
 | [Enrilefty](https://github.com/Enrilefty) | not given |  | antigravity-default (antigravity) | 1 | [files](results/antigravity-default--enrilefty--s1/) |
+| [Mayank21222](https://github.com/Mayank21222) | not given |  | gemma3:4b | 1 | [files](results/gemma3-4b--mayank21222--s1/) |
 | [rohithreddybc](https://github.com/rohithreddybc) | not given |  | haiku (claude) | 1 | [files](results/haiku--rohithreddybc--s1/) |
 
 ## Shares needed
 
 - antigravity-default (antigravity): 3 more shares until it gets a score. Open shares: 2, 3, 4, 5, 6, 7, 8, 9, 10.
+- gemma3:4b: 3 more shares until it gets a score. Open shares: 2, 3, 4, 5, 6, 7, 8, 9, 10.
 - haiku (claude): 3 more shares until it gets a score. Open shares: 2, 3, 4, 5, 6, 7, 8, 9, 10.
 - local/qwen2.5-coder-7b-instruct-q4&#95;k&#95;m (opencode): 3 more shares until it gets a score. Open shares: 1, 2, 3, 4, 5, 7, 8, 9, 10.
 - muse-spark-1.3 (manual): 3 more shares until it gets a score. Open shares: 1, 3, 4, 5, 6, 7, 8, 9, 10.
@@ -35,6 +37,7 @@ People type in their own university and company. Every run is a personal contrib
 
 | Judge | Quant | Factuality | Coherence | Shares | Unparseable | Reproductions | Run by |
 |---|---|---|---|---|---|---|---|
+| gemma3:4b | Q4&#95;K&#95;M | 1 of 10 shares | 1 of 10 shares | 1 of 10 shares | 0.0% | none yet | [Mayank21222](https://github.com/Mayank21222) |
 | qwen3:8b | Q4&#95;K&#95;M | 1 of 10 shares | 1 of 10 shares | 1 of 10 shares | 0.0% | none yet | [beartester34](https://github.com/beartester34) |
 
 ## Assistant apps (batched)

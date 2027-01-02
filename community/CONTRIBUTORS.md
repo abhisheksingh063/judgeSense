@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | [Aaryandaksh007](https://github.com/Aaryandaksh007) | not given |  | 1 | 0 | [muse-spark-1.3--aaryandaksh007--s2](results/muse-spark-1.3--aaryandaksh007--s2/), [Community tool says how to install numpy](https://github.com/rohithreddybc/judgeSense/pull/65) |
 | [abhisheksingh063](https://github.com/abhisheksingh063) |  |  | 0 | 0 | [Scorer says when a file is not UTF-8](https://github.com/rohithreddybc/judgeSense/pull/75) |
-| [Alberto7131](https://github.com/Alberto7131) |  |  | 0 | 0 | [Judge check says when the CSV is not UTF-8](https://github.com/rohithreddybc/judgeSense/pull/132) |
+| [Alberto7131](https://github.com/Alberto7131) |  |  | 0 | 0 | [Judge check says when the CSV is not UTF-8](https://github.com/rohithreddybc/judgeSense/pull/132), [Script that turns Inspect logs into a judge check CSV](https://github.com/rohithreddybc/judgeSense/pull/138) |
 | [ame-ml-ai](https://github.com/ame-ml-ai) |  |  | 0 | 0 | [Scorer output readable when saved to a file on Windows](https://github.com/rohithreddybc/judgeSense/pull/62) |
 | [AnirudhC745](https://github.com/AnirudhC745) |  |  | 0 | 0 | [Scorer stops on a CSV row with too many columns](https://github.com/rohithreddybc/judgeSense/pull/116), [check&#95;my&#95;judge.py: check your own judge prompt from a CSV](https://github.com/rohithreddybc/judgeSense/pull/120) |
 | [arry043](https://github.com/arry043) |  |  | 0 | 0 | [Scorer accepts files saved with a UTF-8 byte order mark](https://github.com/rohithreddybc/judgeSense/pull/77) |
@@ -18,6 +18,7 @@
 | [Enrilefty](https://github.com/Enrilefty) | not given |  | 1 | 0 | [antigravity-default--enrilefty--s1](results/antigravity-default--enrilefty--s1/), [Antigravity CLI adapter](https://github.com/rohithreddybc/judgeSense/pull/91), [Scorer reports rows with a repeat for only one wording](https://github.com/rohithreddybc/judgeSense/pull/86) |
 | [Imraanabdalla](https://github.com/Imraanabdalla) |  |  | 0 | 0 | [Scorer reports rows missing decision&#95;a or decision&#95;b](https://github.com/rohithreddybc/judgeSense/pull/82) |
 | [litil22](https://github.com/litil22) |  |  | 0 | 0 | [Clear message when a run folder doesn't exist](https://github.com/rohithreddybc/judgeSense/pull/60) |
+| [Mayank21222](https://github.com/Mayank21222) | not given |  | 1 | 0 | [gemma3-4b--mayank21222--s1](results/gemma3-4b--mayank21222--s1/) |
 | [ModiVanshN](https://github.com/ModiVanshN) |  |  | 0 | 0 | [Scorer explains why nothing was scored](https://github.com/rohithreddybc/judgeSense/pull/64) |
 | [neilangelomartinez](https://github.com/neilangelomartinez) | not given |  | 0 | 0 | [Scorer names the broken line in a predictions file](https://github.com/rohithreddybc/judgeSense/pull/46), [answer set gpt-6.3-astra, s1w1](https://github.com/rohithreddybc/judgeSense/issues/47) |
 | [Prjhage](https://github.com/Prjhage) |  |  | 0 | 0 | [Board refuses a folder that doesn't exist](https://github.com/rohithreddybc/judgeSense/pull/71), [Scorer reads 4.0 as the score 4](https://github.com/rohithreddybc/judgeSense/pull/95) |
@@ -31,5 +32,6 @@
 | [todos125m](https://github.com/todos125m) |  |  | 0 | 0 | [Dataset hashes in the scorer's JSON report](https://github.com/rohithreddybc/judgeSense/pull/102) |
 | [tommie-04](https://github.com/tommie-04) |  |  | 0 | 0 | [Scorer refuses a bootstrap count below 1](https://github.com/rohithreddybc/judgeSense/pull/73) |
 | [Tushar7777op](https://github.com/Tushar7777op) |  |  | 0 | 0 | [Scorer refuses a folder given to --json](https://github.com/rohithreddybc/judgeSense/pull/80) |
+| [xuks124](https://github.com/xuks124) |  |  | 0 | 0 | [Contributor guide in Simplified Chinese](https://github.com/rohithreddybc/judgeSense/pull/141), [Troubleshooting page for community runs](https://github.com/rohithreddybc/judgeSense/pull/140) |
 | [youssef061204](https://github.com/youssef061204) |  |  | 0 | 0 | [Scorer says which line is not a JSON object](https://github.com/rohithreddybc/judgeSense/pull/125) |
 | [Zenerplayz](https://github.com/Zenerplayz) |  |  | 0 | 0 | [Scorer separates changed answers from unreadable ones](https://github.com/rohithreddybc/judgeSense/pull/61) |

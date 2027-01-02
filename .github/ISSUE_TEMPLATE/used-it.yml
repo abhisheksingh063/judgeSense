@@ -17,6 +17,11 @@ body:
     attributes:
       label: What did you decide or change afterwards?
   - type: input
+    id: organization
+    attributes:
+      label: Organization, if you used it for one, and the country
+      description: Optional. Everything in this form is public.
+  - type: input
     id: link
     attributes:
       label: Public link, if there is one

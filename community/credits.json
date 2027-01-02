@@ -223,5 +223,20 @@
     "github": "santhil-cyber",
     "what": "Judge check rejects a CSV with a repeated column",
     "link": "https://github.com/rohithreddybc/judgeSense/pull/137"
+  },
+  {
+    "github": "xuks124",
+    "what": "Troubleshooting page for community runs",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/140"
+  },
+  {
+    "github": "xuks124",
+    "what": "Contributor guide in Simplified Chinese",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/141"
+  },
+  {
+    "github": "Alberto7131",
+    "what": "Script that turns Inspect logs into a judge check CSV",
+    "link": "https://github.com/rohithreddybc/judgeSense/pull/138"
   }
 ]

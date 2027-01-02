@@ -26,13 +26,15 @@ If your AI says it can't open links, open [this text](community/ask/s1w2.txt), p
 
 ### Contributors
 
-**30 people have joined so far.**
+**32 people have joined so far.**
 
 | | Person | University or company | Added |
 |---|---|---|---|
+| <img src="https://github.com/Mayank21222.png?size=64" width="32" alt=""> | [Mayank21222](https://github.com/Mayank21222) |  | [run #146](https://github.com/rohithreddybc/judgeSense/pull/146) |
+| <img src="https://github.com/Alberto7131.png?size=64" width="32" alt=""> | [Alberto7131](https://github.com/Alberto7131) |  | [code or docs #132](https://github.com/rohithreddybc/judgeSense/pull/132), [code or docs #138](https://github.com/rohithreddybc/judgeSense/pull/138) |
+| <img src="https://github.com/xuks124.png?size=64" width="32" alt=""> | [xuks124](https://github.com/xuks124) |  | [code or docs #140](https://github.com/rohithreddybc/judgeSense/pull/140), [code or docs #141](https://github.com/rohithreddybc/judgeSense/pull/141) |
 | <img src="https://github.com/santhil-cyber.png?size=64" width="32" alt=""> | [santhil-cyber](https://github.com/santhil-cyber) |  | [code or docs #106](https://github.com/rohithreddybc/judgeSense/pull/106), [code or docs #107](https://github.com/rohithreddybc/judgeSense/pull/107), [code or docs #109](https://github.com/rohithreddybc/judgeSense/pull/109), [code or docs #111](https://github.com/rohithreddybc/judgeSense/pull/111), [code or docs #110](https://github.com/rohithreddybc/judgeSense/pull/110) |
 | <img src="https://github.com/dzdzer327.png?size=64" width="32" alt=""> | [dzdzer327](https://github.com/dzdzer327) |  | [code or docs #136](https://github.com/rohithreddybc/judgeSense/pull/136) |
-| <img src="https://github.com/Alberto7131.png?size=64" width="32" alt=""> | [Alberto7131](https://github.com/Alberto7131) |  | [code or docs #132](https://github.com/rohithreddybc/judgeSense/pull/132) |
 | <img src="https://github.com/rashidshaik87212-art.png?size=64" width="32" alt=""> | [rashidshaik87212-art](https://github.com/rashidshaik87212-art) |  | [code or docs #131](https://github.com/rohithreddybc/judgeSense/pull/131) |
 | <img src="https://github.com/abhisheksingh063.png?size=64" width="32" alt=""> | [abhisheksingh063](https://github.com/abhisheksingh063) |  | [code or docs #75](https://github.com/rohithreddybc/judgeSense/pull/75) |
 | <img src="https://github.com/youssef061204.png?size=64" width="32" alt=""> | [youssef061204](https://github.com/youssef061204) |  | [code or docs #125](https://github.com/rohithreddybc/judgeSense/pull/125) |
@@ -69,6 +71,7 @@ A model gets its score once 4 different shares are in. Every run counts, and rep
 | Model | Shares in | Still needed for a score | Run by |
 |---|---|---|---|
 | antigravity-default (antigravity) | 1 of 10 | 3 | Enrilefty |
+| gemma3:4b | 1 of 10 | 3 | Mayank21222 |
 | haiku (claude) | 1 of 10 | 3 | rohithreddybc |
 | local/qwen2.5-coder-7b-instruct-q4&#95;k&#95;m (opencode) | 1 of 10 | 3 | devyansh7887 |
 | muse-spark-1.3 (manual) | 1 of 10 | 3 | Aaryandaksh007 |
@@ -179,6 +182,18 @@ python scripts/check_my_judge.py examples/check_my_judge_sample.csv
 python scripts/check_my_judge.py scores.csv --pass-line 7 --json report.json
 ```
 
+Already ran your judge with [Inspect AI](https://github.com/UKGovernmentBEIS/inspect_ai)? Convert two Inspect logs (one per prompt wording) straight to the CSV above without calling the model again:
+
+```bash
+python scripts/inspect_to_check_csv.py wording_a.eval wording_b.eval -o judge.csv
+# With separate repeat logs (or pass 2-epoch logs directly):
+python scripts/inspect_to_check_csv.py wording_a.eval wording_b.eval \
+    --repeat-a wording_a_rep.eval --repeat-b wording_b_rep.eval -o judge.csv
+python scripts/check_my_judge.py judge.csv
+```
+
+Use the score (default) when the judge is the scorer (like `model_graded_qa`), and pass `--use-answer` when the judge is the model being tested.
+
 See [examples/README.md](examples/README.md) for the hand-worked numbers behind `examples/check_my_judge_sample.csv`. When you include repeat columns (`decision_a_repeat`, `decision_b_repeat`), run them with the **same model version and settings** as the first answers so the repeat baseline measures genuine decoding randomness rather than configuration drift.
 
 Already judged the same items under both wordings with [promptfoo](https://github.com/promptfoo/promptfoo)? Convert its two results files (one per wording, plus optional repeat runs) into that CSV instead of asking the judge again:
@@ -189,6 +204,8 @@ python scripts/check_my_judge.py judge.csv
 ```
 
 `--verdict pass` (the default) uses the grading pass/fail, for when the judge is the grader; `--verdict output` uses the raw response, for when the judge prompt itself is under test. Cases are matched by test case, anything unmatched is listed rather than dropped, and a file holding several prompts or providers stops and asks which to use. Small example exports are in `examples/promptfoo_wording_a.json` and `examples/promptfoo_wording_b.json`. With `--verdict pass`, both files need to grade the same answers: if promptfoo writes new answers on each run, a verdict can change because of the answer and not the wording.
+
+Used the check on your own judge? [Tell us what you found](https://github.com/rohithreddybc/judgeSense/issues/new?template=used-it.yml), including if you changed nothing or decided against JudgeSense.
 
 ## Dataset
 

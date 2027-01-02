@@ -29,3 +29,4 @@ python scripts/check_my_judge.py examples/check_my_judge_sample.csv
   - On those same 8 items with repeats, wording agreement is `6 / 8 = 0.7500` (75.0%).
   - Rewording delta: `ΔJSS = 0.7500 - 0.9375 = -0.1875`.
 - **Changed verdicts (4):** `essay-07 (pass -> fail)`, `essay-08 (fail -> pass)`, `essay-09 (pass -> fail)`, `essay-10 (pass -> (blank))`.
+- **Same answer on repeat, different answer when reworded (1):** `essay-07`. Both wordings gave their own answer twice, `pass, pass` and `fail, fail`. `essay-08` is not in this group because `decision_b` flipped on repeat, and `essay-09` and `essay-10` have no repeats.

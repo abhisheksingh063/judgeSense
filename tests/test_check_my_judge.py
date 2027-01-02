@@ -48,6 +48,25 @@ def test_hand_worked_example_matches_exact_numbers():
     assert rep["repeat_agreement"] == pytest.approx(15 / 16)
     assert rep["paired_wording_agreement"] == pytest.approx(6 / 8)
     assert rep["delta_jss"] == pytest.approx(6 / 8 - 15 / 16)
+    assert rep["steady_changes"] == [
+        {"item_id": "essay-07", "decision_a": "pass", "decision_b": "fail"}
+    ]
+    report = cmj.format_report(result)
+    assert "different answer when reworded (1): essay-07\n" in report
+
+
+def test_steady_changes_skip_items_without_both_repeats(tmp_path):
+    csv_path = tmp_path / "partial.csv"
+    csv_path.write_text(
+        "item_id,decision_a,decision_b,decision_a_repeat,decision_b_repeat\n"
+        "one-repeat,5,2,5,\n"
+        "unsteady,5,2,5,3\n"
+        "agrees,4,4,4,4\n",
+        encoding="utf-8",
+    )
+    result = cmj.check_csv(csv_path, n_bootstrap=10)
+    assert result["repeats"]["steady_changes"] == []
+    assert "different answer when reworded" not in cmj.format_report(result)
 
 
 def test_cli_report_leads_with_delta_and_reports_partial_repeats(capsys, tmp_path):
@@ -71,6 +90,18 @@ def test_cli_report_leads_with_delta_and_reports_partial_repeats(capsys, tmp_pat
     assert saved["wording_agreement"] == pytest.approx(0.6)
     assert saved["kappa_rows"] == 9
     assert saved["repeats"]["delta_jss"] == pytest.approx(-0.1875)
+
+
+@pytest.mark.parametrize("terminal", [True, False])
+def test_used_it_link_is_last_and_only_shown_to_people(capsys, monkeypatch, tmp_path, terminal):
+    monkeypatch.setattr(cmj.sys.stdout, "isatty", lambda: terminal, raising=False)
+    out_json = tmp_path / "out.json"
+    assert cmj.main([str(SAMPLE_CSV), "--bootstrap", "10", "--json", str(out_json)]) == 0
+
+    stdout = capsys.readouterr().out
+    assert (stdout.splitlines()[-1] == cmj.USED_IT_URL) is terminal
+    assert ("used-it.yml" in stdout) is terminal
+    assert "used-it.yml" not in out_json.read_text(encoding="utf-8")
 
 
 def test_without_repeats_and_thirty_items_suppresses_small_sample_warning(capsys, tmp_path):

@@ -13,6 +13,8 @@ If your AI can't open the page, open [this question file](community/ask/s1w1.txt
 
 You need a free GitHub account, because your name goes on the result. You don't need an API key, and you don't have to install anything for a chat app.
 
+This guide is also available in [简体中文](docs/i18n/CONTRIBUTE_WITH_AI.zh-CN.md) (Simplified Chinese).
+
 LLMs are often used to grade other LLMs. JudgeSense tests whether the grade changes when only the wording of the grading prompt changes.
 
 ## What it uses
@@ -37,7 +39,7 @@ cd judgeSense
 python -m judgesense_community go
 ```
 
-`go` finds the assistants and local models on your computer, asks which one to use, picks a share nobody has done, runs it, checks it, and offers to open the pull request. Nothing is published until you say yes.
+`go` finds the assistants and local models on your computer, asks which one to use, picks a share nobody has done, runs it, checks it, and offers to open the pull request. Nothing is published until you say yes. If you get an error, [the troubleshooting page](docs/TROUBLESHOOTING.md) lists the common ones and how to fix them.
 
 ## A whole share by hand in a chat app
 
