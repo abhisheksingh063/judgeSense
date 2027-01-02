@@ -132,3 +132,61 @@ def test_main_writes_csv(tmp_path, capsys):
         "essay-2,pass,pass",
     ]
     assert "matched 2" in capsys.readouterr().err
+
+
+def test_failed_calls_are_listed_not_counted_as_fail(tmp_path):
+    provider_error = _row("essay-1", "x", passed=False)
+    provider_error["failureReason"] = 2
+    grader_error = _row("essay-2", "y", passed=False)
+    grader_error["gradingResult"]["componentResults"] = [
+        {"pass": False, "metadata": {"graderError": True}}
+    ]
+    a = _write(tmp_path, "a.json", [provider_error, grader_error, _row("essay-3", "z")])
+    b = _write(
+        tmp_path,
+        "b.json",
+        [_row("essay-1", "x"), _row("essay-2", "y"), _row("essay-3", "z")],
+    )
+    rows, problems = importer.convert(a, b)
+    assert [row["item_id"] for row in rows] == ["essay-3"]
+    assert any("essay-1" in p and "provider call failed" in p for p in problems)
+    assert any("essay-2" in p and "grader failed" in p for p in problems)
+
+
+def test_empty_output_keeps_row_with_blank_cell(tmp_path):
+    a = _write(tmp_path, "a.json", [_row("essay-1", "x", output="")])
+    b = _write(tmp_path, "b.json", [_row("essay-1", "x", output="pass")])
+    rows, problems = importer.convert(a, b, verdict="output")
+    assert rows == [{"item_id": "essay-1", "decision_a": "", "decision_b": "pass"}]
+    assert problems == []
+
+
+def test_real_fail_with_error_set_is_kept(tmp_path):
+    # promptfoo fills `error` on an ordinary fail too (the grader's reason),
+    # so it must not be treated as a failed call.
+    real_fail = _row("essay-1", "x", passed=False)
+    real_fail["error"] = "Expected output to contain 'pass'"
+    a = _write(tmp_path, "a.json", [real_fail])
+    b = _write(tmp_path, "b.json", [_row("essay-1", "x")])
+    rows, problems = importer.convert(a, b)
+    assert rows == [
+        {"item_id": "essay-1", "decision_a": "fail", "decision_b": "pass"}
+    ]
+    assert problems == []
+
+
+def test_output_verdict_keeps_answer_despite_grading_failure(tmp_path):
+    # With --verdict output, a row that has an output is a real answer even
+    # if grading it went wrong.
+    row = _row("essay-1", "x", passed=False, output="fail")
+    row["failureReason"] = 2
+    row["gradingResult"]["componentResults"] = [
+        {"pass": False, "metadata": {"graderError": True}}
+    ]
+    a = _write(tmp_path, "a.json", [row])
+    b = _write(tmp_path, "b.json", [_row("essay-1", "x", output="pass")])
+    rows, problems = importer.convert(a, b, verdict="output")
+    assert rows == [
+        {"item_id": "essay-1", "decision_a": "fail", "decision_b": "pass"}
+    ]
+    assert problems == []
