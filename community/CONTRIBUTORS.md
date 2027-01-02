@@ -18,6 +18,7 @@
 | [Enrilefty](https://github.com/Enrilefty) | not given |  | 1 | 0 | [antigravity-default--enrilefty--s1](results/antigravity-default--enrilefty--s1/), [Antigravity CLI adapter](https://github.com/rohithreddybc/judgeSense/pull/91), [Scorer reports rows with a repeat for only one wording](https://github.com/rohithreddybc/judgeSense/pull/86) |
 | [Imraanabdalla](https://github.com/Imraanabdalla) |  |  | 0 | 0 | [Scorer reports rows missing decision&#95;a or decision&#95;b](https://github.com/rohithreddybc/judgeSense/pull/82) |
 | [litil22](https://github.com/litil22) |  |  | 0 | 0 | [Clear message when a run folder doesn't exist](https://github.com/rohithreddybc/judgeSense/pull/60) |
+| [Mayank21222](https://github.com/Mayank21222) | not given |  | 1 | 0 | [gemma3-4b--mayank21222--s1](results/gemma3-4b--mayank21222--s1/) |
 | [ModiVanshN](https://github.com/ModiVanshN) |  |  | 0 | 0 | [Scorer explains why nothing was scored](https://github.com/rohithreddybc/judgeSense/pull/64) |
 | [neilangelomartinez](https://github.com/neilangelomartinez) | not given |  | 0 | 0 | [Scorer names the broken line in a predictions file](https://github.com/rohithreddybc/judgeSense/pull/46), [answer set gpt-6.3-astra, s1w1](https://github.com/rohithreddybc/judgeSense/issues/47) |
 | [Prjhage](https://github.com/Prjhage) |  |  | 0 | 0 | [Board refuses a folder that doesn't exist](https://github.com/rohithreddybc/judgeSense/pull/71), [Scorer reads 4.0 as the score 4](https://github.com/rohithreddybc/judgeSense/pull/95) |

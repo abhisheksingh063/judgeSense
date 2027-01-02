@@ -85,6 +85,23 @@
     {
       "app": "",
       "mode": "local",
+      "model": "gemma3:4b",
+      "model_revision": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "people": [
+        "Mayank21222"
+      ],
+      "quantization": "Q4_K_M",
+      "reproductions": [],
+      "scores": null,
+      "shares": [
+        1
+      ],
+      "thinking": "none",
+      "unparseable": 0.0
+    },
+    {
+      "app": "",
+      "mode": "local",
       "model": "qwen3:8b",
       "model_revision": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
       "people": [
@@ -688,7 +705,7 @@
   ],
   "people_by_found_via": {
     "found_it": 1,
-    "not_said": 4
+    "not_said": 5
   },
   "runs": [
     {
@@ -751,6 +768,40 @@
       "system_prompt_sha256": "25972df1c2c4ce992a59450de9ce48b5b7d1b40af671375aec1565cea33024a3",
       "temperature": null,
       "thinking": "app-default",
+      "university": "",
+      "vendor_tie": false
+    },
+    {
+      "ai_assistance": "full",
+      "app": "",
+      "calls": [],
+      "company": "",
+      "data_sha256": {
+        "coherence": "71652eec3ab2de3b34bf5b9589596059c45144d237a93f5a5e0db9ac4dd49281",
+        "factuality": "ea9af731371288b65a9fa0fe0a9a89582063925c7863d8024ddb50d3d6a95cbc"
+      },
+      "finished_at": "2027-01-02T04:38:06Z",
+      "found_via": "not_said",
+      "github": "Mayank21222",
+      "hardware": "Darwin, arm64, arm",
+      "harness_version": "0.1.0",
+      "id": "gemma3-4b--mayank21222--s1",
+      "max_tokens": 1024,
+      "mode": "local",
+      "model": "gemma3:4b",
+      "model_revision": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+      "notes": "",
+      "quantization": "Q4_K_M",
+      "schema_version": 1,
+      "seed": 0,
+      "server": "ollama",
+      "server_version": "0.40.25",
+      "set": "share",
+      "share": 1,
+      "started_at": "2027-01-02T04:36:10Z",
+      "system_prompt_sha256": "25972df1c2c4ce992a59450de9ce48b5b7d1b40af671375aec1565cea33024a3",
+      "temperature": 0,
+      "thinking": "none",
       "university": "",
       "vendor_tie": false
     },

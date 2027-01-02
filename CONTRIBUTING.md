@@ -13,10 +13,11 @@ If your AI says it can't open links, open [this text](community/ask/s1w2.txt), p
 
 ### Contributors
 
-**31 people have joined so far.**
+**32 people have joined so far.**
 
 | | Person | University or company | Added |
 |---|---|---|---|
+| <img src="https://github.com/Mayank21222.png?size=64" width="32" alt=""> | [Mayank21222](https://github.com/Mayank21222) |  | [run #146](https://github.com/rohithreddybc/judgeSense/pull/146) |
 | <img src="https://github.com/Alberto7131.png?size=64" width="32" alt=""> | [Alberto7131](https://github.com/Alberto7131) |  | [code or docs #132](https://github.com/rohithreddybc/judgeSense/pull/132), [code or docs #138](https://github.com/rohithreddybc/judgeSense/pull/138) |
 | <img src="https://github.com/xuks124.png?size=64" width="32" alt=""> | [xuks124](https://github.com/xuks124) |  | [code or docs #140](https://github.com/rohithreddybc/judgeSense/pull/140), [code or docs #141](https://github.com/rohithreddybc/judgeSense/pull/141) |
 | <img src="https://github.com/santhil-cyber.png?size=64" width="32" alt=""> | [santhil-cyber](https://github.com/santhil-cyber) |  | [code or docs #106](https://github.com/rohithreddybc/judgeSense/pull/106), [code or docs #107](https://github.com/rohithreddybc/judgeSense/pull/107), [code or docs #109](https://github.com/rohithreddybc/judgeSense/pull/109), [code or docs #111](https://github.com/rohithreddybc/judgeSense/pull/111), [code or docs #110](https://github.com/rohithreddybc/judgeSense/pull/110) |
@@ -57,6 +58,7 @@ A model gets its score once 4 different shares are in. Every run counts, and rep
 | Model | Shares in | Still needed for a score | Run by |
 |---|---|---|---|
 | antigravity-default (antigravity) | 1 of 10 | 3 | Enrilefty |
+| gemma3:4b | 1 of 10 | 3 | Mayank21222 |
 | haiku (claude) | 1 of 10 | 3 | rohithreddybc |
 | local/qwen2.5-coder-7b-instruct-q4&#95;k&#95;m (opencode) | 1 of 10 | 3 | devyansh7887 |
 | muse-spark-1.3 (manual) | 1 of 10 | 3 | Aaryandaksh007 |
