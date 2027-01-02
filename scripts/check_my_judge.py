@@ -287,6 +287,20 @@ def check_csv(
                 round(float(delta_res["ci_lower"]), 4),
                 round(float(delta_res["ci_upper"]), 4),
             ],
+            # Each wording repeated its own answer, yet the two wordings differ.
+            "steady_changes": [
+                {
+                    "item_id": r["item_id"],
+                    "decision_a": r["decision_a"],
+                    "decision_b": r["decision_b"],
+                }
+                for r in records
+                if r["decision_a"] is not None
+                and r["decision_b"] is not None
+                and r["decision_a"] == r.get("decision_a_repeat")
+                and r["decision_b"] == r.get("decision_b_repeat")
+                and r["decision_a"] != r["decision_b"]
+            ],
         }
 
     result: Dict[str, object] = {
@@ -441,6 +455,17 @@ def format_report(result: dict) -> str:
             lines.append(f"  ... and {len(changed) - MAX_CHANGED_DISPLAY} more")
     else:
         lines.append("Changed verdicts: none.")
+    if repeats is not None and repeats["steady_changes"]:
+        steady = [item["item_id"] for item in repeats["steady_changes"]]
+        more = len(steady) - MAX_CHANGED_DISPLAY
+        lines.append(
+            f"Same answer on repeat, different answer when reworded ({len(steady)}): "
+            + ", ".join(steady[:MAX_CHANGED_DISPLAY])
+            + (f" and {more} more" if more > 0 else "")
+        )
+        lines.append(
+            "  Asking again won't reveal these, so they are worth checking by hand."
+        )
 
     lines.append("")
     lines.append(f"Note: {result['note']}")
