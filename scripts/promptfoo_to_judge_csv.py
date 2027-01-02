@@ -170,11 +170,11 @@ def _call_failure(row: dict, mode: str) -> Optional[str]:
     A provider error is saved with ``success`` false and ``failureReason`` 2;
     counting it as a "fail" verdict would blame the judge for an outage. A
     broken grader likewise records ``pass`` false with
-    ``metadata.graderError`` on the grading result or a component.
+    ``metadata.graderError`` on the grading result or a component. Note ``error`` is also filled on an ordinary fail (with the grader's reason), so it must not be used here. Only ``--verdict pass`` is affected: with ``--verdict output`` a row that has an output is still a real answer, even if grading it went wrong.
     """
-    if row.get("failureReason") == 2 or row.get("error"):
-        return "the provider call failed"
     if mode == "pass":
+        if row.get("failureReason") == 2:
+            return "the provider call failed"
         grading = row.get("gradingResult")
 
         def grader_broke(result: object) -> bool:
